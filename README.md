@@ -2,6 +2,10 @@
 
 Google Blogger 기본 **Essential (Contempo)** 테마를 깔끔한 **정중앙 1컬럼 레이아웃 + 다크/라이트 모드 토글** 형태로 개선한 공개 배포용 범용 테마입니다.
 
+<img width="1582" height="928" alt="image" src="https://github.com/user-attachments/assets/b8d3084b-6977-4e5e-9baa-4d2a385d368f" />
+<img width="1001" height="935" alt="image" src="https://github.com/user-attachments/assets/9ddb91f2-5af7-4efd-9901-f1563548409e" />
+
+
 ## 다운로드 (v1.0.0)
 
 - **직접 다운로드 (v1.0.0)**: [blogger-essential-dark-theme.xml](https://github.com/yisatgod01/blogger-dark-theme/releases/download/v1.0.0/blogger-essential-dark-theme.xml)
