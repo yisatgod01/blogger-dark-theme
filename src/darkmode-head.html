@@ -1,0 +1,14 @@
+<!-- Blogger Essential Dark Theme Init: Blogger HTML 편집에서 </head> 바로 위에 붙여넣기 -->
+<script>
+//<![CDATA[
+(function () {
+  try {
+    var saved = localStorage.getItem('blogger-essential-theme');
+    var theme = saved === 'dark' || saved === 'light'
+      ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+//]]>
+</script>

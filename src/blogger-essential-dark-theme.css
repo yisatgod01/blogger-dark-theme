@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Blogger Essential (Contempo) Dark Mode Custom Theme CSS
+   1) 좌측 빈 사이드바 완전 제거 & 본문 정중앙 정렬
+   2) 상단 헤더 다크모드 전환 토글 버튼 UI
+   3) Blogger 테마 외곽 + 본문 인라인 스타일 다크모드 대응
+   ========================================================================== */
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   1. 좌측 사이드바 완전 제거 및 본문 정중앙 정렬
+   -------------------------------------------------------------------------- */
+.sidebar-container,
+.hamburger-menu,
+.dim-overlay.sidebar-dim-overlay {
+  display: none !important;
+}
+
+.page_body,
+.no-sidebar-widget .page_body,
+body.sidebar-visible .page_body {
+  margin-left: 0 !important;
+}
+
+.sticky,
+body.collapsed-header .page_body .centered-top-container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.page_body .centered {
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  padding: 24px 0 !important;
+}
+
+.sticky .centered-top {
+  max-width: 900px !important;
+  margin: 4px auto !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+}
+
+.centered-bottom,
+.centered-top-container,
+.centered-top-placeholder {
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+}
+
+.page_body.has-vertical-ads .centered .centered-bottom {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* 포스트 카드 모서리·여백 정돈 */
+#page_body .FeaturedPost,
+.Blog .blog-posts .post-outer-container {
+  border-radius: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-title,
+.post-title a {
+  line-height: 1.38 !important;
+}
+
+/* 헤더 타이틀이 우측 다크모드 토글 + 검색 아이콘과 겹치지 않도록 여백 확보 */
+body.item-view .blog-name,
+.sticky .blog-name {
+  margin-left: 48px !important;
+  margin-right: 128px !important;
+}
+
+body.collapsed-header.item-view .centered-top-container .blog-name {
+  margin-left: 48px !important;
+  margin-right: 128px !important;
+}
+
+@media screen and (max-width: 800px) {
+  .page_body .centered {
+    padding: 12px 0 !important;
+  }
+
+  .centered-bottom {
+    padding: 8px !important;
+  }
+
+  body.item-view .centered-bottom {
+    padding: 0 8px !important;
+  }
+
+  body.item-view .blog-name,
+  .sticky .blog-name {
+    margin: 0 86px 12px 44px !important;
+  }
+
+  body.item-view .widget.Header h1,
+  body.item-view .widget.Header p {
+    text-align: left !important;
+  }
+
+  #page_body .FeaturedPost,
+  .Blog .blog-posts .post-outer-container {
+    border-radius: 10px;
+    padding: 16px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 상단 헤더 다크모드 전환 토글 버튼 (검색 아이콘 왼쪽 배치)
+   -------------------------------------------------------------------------- */
+.centered-top {
+  position: relative !important;
+}
+
+.blogger-theme-toggle {
+  position: absolute;
+  top: 6px;
+  right: 44px;
+  z-index: 102;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #dadce0;
+  background-color: #ffffff;
+  color: #3c4043;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blogger-theme-toggle:hover {
+  background-color: #f1f3f4;
+  border-color: #c6cacf;
+}
+
+.blogger-theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.blogger-theme-toggle:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.blogger-theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.blogger-theme-toggle-label {
+  white-space: nowrap;
+}
+
+/* 홈 화면(비-item-view, 비-sticky)에서는 검색 아이콘 높이에 맞춤 */
+body:not(.item-view) .centered-top-container:not(.sticky) .blogger-theme-toggle {
+  top: 2px;
+}
+
+/* 포스트 화면 / 스크롤 고정 헤더에서는 우측 검색 아이콘과 수직 중앙 맞춤 */
+body.item-view .centered-top .blogger-theme-toggle,
+.sticky .centered-top .blogger-theme-toggle {
+  top: 8px;
+}
+
+.sticky .centered-top .blogger-theme-toggle {
+  right: 58px;
+}
+
+/* 검색창이 열렸을 때는 토글을 자연스럽게 숨겨 검색바 폭 확보 */
+.centered-top.search-focused .blogger-theme-toggle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media screen and (max-width: 560px) {
+  body.item-view .Header h1,
+  .sticky .Header h1 {
+    font-size: 19px !important;
+    line-height: 24px !important;
+  }
+
+  .blogger-theme-toggle {
+    padding: 0;
+    width: 32px;
+    justify-content: center;
+    right: 40px;
+  }
+
+  .sticky .centered-top .blogger-theme-toggle {
+    right: 54px;
+  }
+
+  .blogger-theme-toggle-label {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. 다크모드 (Blogger 테마 외곽 + 본문 인라인 스타일 대응)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #0f1419 !important;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .bg-photo,
+html[data-theme="dark"] .bg-photo-overlay {
+  background: #0f1419 !important;
+  background-color: #0f1419 !important;
+  color: #e6edf3 !important;
+}
+
+/* 상단 헤더 & 스크롤 고정 헤더 */
+html[data-theme="dark"] .centered-top-container.sticky {
+  background: #161b22 !important;
+  border-bottom: 1px solid #2b3441 !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] .Header h1,
+html[data-theme="dark"] .Header h1 a,
+html[data-theme="dark"] .Header h1 a:hover,
+html[data-theme="dark"] .Header h1 a:visited,
+html[data-theme="dark"] .sticky .Header h1,
+html[data-theme="dark"] .sticky .Header h1 a,
+html[data-theme="dark"] .sticky .Header h1 a:hover,
+html[data-theme="dark"] .sticky .Header h1 a:visited {
+  color: #f0f6fc !important;
+}
+
+html[data-theme="dark"] .Header p,
+html[data-theme="dark"] .blog-name .PageList h3.title {
+  color: #9aa6b2 !important;
+}
+
+/* 다크모드 토글 버튼 */
+html[data-theme="dark"] .blogger-theme-toggle {
+  background-color: #1f2733;
+  border-color: #364152;
+  color: #e6edf3;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .blogger-theme-toggle:hover {
+  background-color: #293342;
+  border-color: #4c5b70;
+}
+
+/* 검색창 & 아이콘 */
+html[data-theme="dark"] .centered-top-container .svg-icon-24,
+html[data-theme="dark"] .centered-top-placeholder .svg-icon-24,
+html[data-theme="dark"] .centered-bottom .svg-icon-24,
+html[data-theme="dark"] .share-buttons .svg-icon-24 {
+  fill: #c9d1d9 !important;
+}
+
+html[data-theme="dark"] .search.focused form {
+  border-color: #6cb2ff !important;
+}
+
+html[data-theme="dark"] .search-input input,
+html[data-theme="dark"] .collapsed-header .centered-top-container .search-input input,
+html[data-theme="dark"] .search-action,
+html[data-theme="dark"] .sticky .search-action,
+html[data-theme="dark"] .collapsed-header .centered-top-container .search-action {
+  color: #f0f6fc !important;
+}
+
+html[data-theme="dark"] .search-input input::placeholder {
+  color: #8b949e !important;
+  opacity: 0.8 !important;
+}
+
+html[data-theme="dark"] .search-input input.no-cursor {
+  text-shadow: 0 0 0 #f0f6fc !important;
+}
+
+/* 포스트 외곽 카드 & 메타 정보 */
+html[data-theme="dark"] #page_body .FeaturedPost,
+html[data-theme="dark"] .Blog .blog-posts .post-outer-container,
+html[data-theme="dark"] .widget.PopularPosts {
+  background: #161b22 !important;
+  background-color: #161b22 !important;
+  border: 1px solid #2b3441 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .post-title,
+html[data-theme="dark"] .post-title a,
+html[data-theme="dark"] .post-title a:hover,
+html[data-theme="dark"] .post-title a:visited {
+  color: #f0f6fc !important;
+}
+
+html[data-theme="dark"] .post-header,
+html[data-theme="dark"] .post-footer,
+html[data-theme="dark"] .byline,
+html[data-theme="dark"] .PopularPosts .byline,
+html[data-theme="dark"] .post-body {
+  color: #9aa6b2 !important;
+}
+
+html[data-theme="dark"] .post-snippet .snippet-fade {
+  background: linear-gradient(to left, #161b22 0, #161b22 25%, rgba(22, 27, 34, 0) 100%) !important;
+  color: #9aa6b2 !important;
+}
+
+html[data-theme="dark"] .main .popular-posts-snippet .snippet-fade {
+  background: linear-gradient(to left, #161b22 0, #161b22 25%, rgba(22, 27, 34, 0) 100%) !important;
+}
+
+/* 공유 팝업 메뉴 */
+html[data-theme="dark"] .share-buttons {
+  background-color: #1c2430 !important;
+  border: 1px solid #303a48 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .share-buttons li .platform-sharing-text {
+  color: #e6edf3 !important;
+}
+
+html[data-theme="dark"] .share-buttons li .sharing-platform-button:hover,
+html[data-theme="dark"] .share-buttons li .sharing-platform-button:focus {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 페이지네이션 / 라벨 / 더보기 / 댓글 / 푸터 */
+html[data-theme="dark"] .blog-pager a,
+html[data-theme="dark"] #blog-pager a,
+html[data-theme="dark"] .jump-link a,
+html[data-theme="dark"] .Attribution a,
+html[data-theme="dark"] .Attribution a:hover,
+html[data-theme="dark"] .Attribution a:visited {
+  color: #6cb2ff !important;
+}
+
+html[data-theme="dark"] .byline.post-labels a,
+html[data-theme="dark"] .Label li,
+html[data-theme="dark"] .Label span.label-size {
+  background-color: #1f2733 !important;
+  border-color: #303a48 !important;
+  color: #6cb2ff !important;
+}
+
+html[data-theme="dark"] .Attribution,
+html[data-theme="dark"] .ReportAbuse a.report_abuse,
+html[data-theme="dark"] .ReportAbuse a.report_abuse:hover {
+  color: #8b949e !important;
+}
+
+html[data-theme="dark"] #comments,
+html[data-theme="dark"] #comments h3,
+html[data-theme="dark"] #comments .comment .comment-content,
+html[data-theme="dark"] .comment .comment-body {
+  color: #d0d7de !important;
+}
+
+html[data-theme="dark"] #comments .comment .comment-header .datetime,
+html[data-theme="dark"] #comments .comment .comment-header .datetime a {
+  color: #8b949e !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. 본문 인라인 스타일(카드·링크·텍스트) 다크모드 오버라이드
+      ※ 이미 발행된 과거 글과 앞으로 발행될 글 모두 자동 적용
+   -------------------------------------------------------------------------- */
+
+/* 최외곽 흰색 래퍼 컨테이너 */
+html[data-theme="dark"] .post-body > div[style*="background-color:#ffffff"],
+html[data-theme="dark"] .post-body > div[style*="background-color: #ffffff"] {
+  background-color: transparent !important;
+  border-top-color: #4c9aff !important;
+}
+
+/* 섹션 하단 구분선 */
+html[data-theme="dark"] .post-body [style*="border-bottom:1px solid #edf2f7"],
+html[data-theme="dark"] .post-body [style*="border-bottom: 1px solid #edf2f7"] {
+  border-bottom-color: #2b3441 !important;
+}
+
+/* 일반 흰색 카드 블록 */
+html[data-theme="dark"] .post-body div div[style*="background-color:#ffffff"],
+html[data-theme="dark"] .post-body div div[style*="background-color: #ffffff"] {
+  background-color: #1c232d !important;
+  border-color: #2d3748 !important;
+}
+
+/* 파란 강조 카드 블록 (콜아웃·하이라이트) */
+html[data-theme="dark"] .post-body [style*="background-color:#f1f8ff"],
+html[data-theme="dark"] .post-body [style*="background-color: #f1f8ff"] {
+  background-color: #152438 !important;
+  border-color: #274a75 !important;
+  border-left-color: #4c9aff !important;
+}
+
+/* 제목 / 굵은 글씨 */
+html[data-theme="dark"] .post-body [style*="color:#202124"],
+html[data-theme="dark"] .post-body [style*="color: #202124"] {
+  color: #f0f6fc !important;
+}
+
+/* 본문 텍스트 */
+html[data-theme="dark"] .post-body [style*="color:#3c4043"],
+html[data-theme="dark"] .post-body [style*="color: #3c4043"] {
+  color: #d0d7de !important;
+}
+
+html[data-theme="dark"] .post-body [style*="color:#3c4043"] strong,
+html[data-theme="dark"] .post-body [style*="color: #3c4043"] strong {
+  color: #f0f6fc !important;
+}
+
+/* 부제목 / 출처 / 이미지 캡션 / 보조 안내 텍스트 */
+html[data-theme="dark"] .post-body [style*="color:#5f6368"],
+html[data-theme="dark"] .post-body [style*="color: #5f6368"],
+html[data-theme="dark"] .post-body [style*="color:#70757a"],
+html[data-theme="dark"] .post-body [style*="color: #70757a"],
+html[data-theme="dark"] .post-body [style*="color:#80868b"],
+html[data-theme="dark"] .post-body [style*="color: #80868b"] {
+  color: #9aa6b2 !important;
+}
+
+/* 구분 파이프(|) */
+html[data-theme="dark"] .post-body [style*="color:#dadce0"],
+html[data-theme="dark"] .post-body [style*="color: #dadce0"] {
+  color: #3b4656 !important;
+}
+
+/* 포인트 블루 텍스트 & 링크 */
+html[data-theme="dark"] .post-body [style*="color:#1a73e8"],
+html[data-theme="dark"] .post-body [style*="color: #1a73e8"] {
+  color: #6cb2ff !important;
+}
+
+/* 본문 이미지 테두리 */
+html[data-theme="dark"] .post-body img[style*="border:1px solid #e0e8f0"],
+html[data-theme="dark"] .post-body img[style*="border: 1px solid #e0e8f0"] {
+  border-color: #2d3748 !important;
+}
+
+/* 라이트 블루 강조 링크·버튼 */
+html[data-theme="dark"] .post-body a[style*="background-color:#f8fbff"],
+html[data-theme="dark"] .post-body a[style*="background-color: #f8fbff"] {
+  background-color: #1b2c44 !important;
+  border-color: #355887 !important;
+  color: #8ab4f8 !important;
+}
+
+html[data-theme="dark"] .post-body a[style*="background-color:#f8fbff"]:hover,
+html[data-theme="dark"] .post-body a[style*="background-color: #f8fbff"]:hover {
+  background-color: #243957 !important;
+  border-color: #4c77b3 !important;
+}

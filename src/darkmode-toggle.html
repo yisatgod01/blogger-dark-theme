@@ -1,0 +1,115 @@
+<!-- Blogger Essential Dark Theme Toggle: Blogger HTML 편집에서 </body> 바로 위에 붙여넣기 -->
+<script>
+//<![CDATA[
+(function () {
+  var STORAGE_KEY = 'blogger-essential-theme';
+  var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+  function getSavedTheme() {
+    try {
+      var value = localStorage.getItem(STORAGE_KEY);
+      return value === 'dark' || value === 'light' ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getSystemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function getCurrentTheme() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return getSavedTheme() || getSystemTheme();
+  }
+
+  function renderButton(btn, theme) {
+    var isDark = theme === 'dark';
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    btn.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    btn.setAttribute('title', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    btn.innerHTML = (isDark ? SUN_SVG : MOON_SVG) +
+      '<span class="blogger-theme-toggle-label">' + (isDark ? '라이트' : '다크') + '</span>';
+  }
+
+  function syncAllButtons(theme) {
+    var buttons = document.querySelectorAll('.blogger-theme-toggle');
+    for (var i = 0; i < buttons.length; i++) {
+      renderButton(buttons[i], theme);
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch (e) {}
+    }
+    syncAllButtons(theme);
+  }
+
+  function createToggleButton() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'blogger-theme-toggle';
+    btn.setAttribute('data-theme-toggle', 'true');
+    btn.addEventListener('click', function () {
+      var next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+    renderButton(btn, getCurrentTheme());
+    return btn;
+  }
+
+  function mountToggles() {
+    var headers = document.querySelectorAll('.centered-top');
+    for (var i = 0; i < headers.length; i++) {
+      var header = headers[i];
+      if (header.querySelector('.blogger-theme-toggle')) continue;
+      var btn = createToggleButton();
+      var search = header.querySelector('.search');
+      if (search && search.parentNode === header) {
+        header.insertBefore(btn, search.nextSibling);
+      } else {
+        header.appendChild(btn);
+      }
+    }
+  }
+
+  function init() {
+    applyTheme(getCurrentTheme(), false);
+    mountToggles();
+
+    if (window.MutationObserver && document.body) {
+      var observer = new MutationObserver(function () {
+        mountToggles();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        if (!getSavedTheme()) {
+          applyTheme(e.matches ? 'dark' : 'light', false);
+        }
+      };
+      if (mq.addEventListener) {
+        mq.addEventListener('change', onChange);
+      } else if (mq.addListener) {
+        mq.addListener(onChange);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+//]]>
+</script>
